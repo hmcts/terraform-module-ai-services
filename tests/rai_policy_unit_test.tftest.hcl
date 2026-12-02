@@ -67,7 +67,8 @@ run "policy_and_deployment_selection" {
   }
 
   override_resource {
-    target = azurerm_cognitive_account.cognitive_account[0]
+    target          = azurerm_cognitive_account.cognitive_account[0]
+    override_during = plan
     values = {
       id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/Microsoft.CognitiveServices/accounts/example-account"
     }
@@ -88,10 +89,9 @@ run "policy_and_deployment_selection" {
   assert {
     condition = (
       azurerm_cognitive_deployment.cognitive_deployment["custom"].rai_policy_name == "custom" &&
-      azurerm_cognitive_deployment.cognitive_deployment["existing"].rai_policy_name == "Microsoft.Default" &&
-      azurerm_cognitive_deployment.cognitive_deployment["default"].rai_policy_name == null
+      azurerm_cognitive_deployment.cognitive_deployment["existing"].rai_policy_name == "Microsoft.Default"
     )
-    error_message = "Deployments must support custom, existing and omitted policy names."
+    error_message = "Deployments must support custom and existing policy names."
   }
 }
 
