@@ -49,5 +49,6 @@ jobs:
             -filter=tests/conditional_resources_unit_test.tftest.hcl \
             -filter=tests/defaults_unit_test.tftest.hcl \
             -filter=tests/network_unit_test.tftest.hcl \
-            -filter=tests/outputs_unit_test.tftest.hcl
+            -filter=tests/outputs_unit_test.tftest.hcl \
+            -filter=tests/rai_policy_unit_test.tftest.hcl
         working-directory: ./
