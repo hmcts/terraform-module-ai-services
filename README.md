@@ -27,20 +27,20 @@ requires `severity_threshold` on every filter.
 ## Requirements
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.17.0, < 5.0 |
 
 ## Providers
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.17.0, < 5.0 |
 | <a name="provider_azurerm.private_dns"></a> [azurerm.private\_dns](#provider\_azurerm.private\_dns) | >= 4.17.0, < 5.0 |
 
 ## Resources
 
 | Name | Type |
-| ---- | ---- |
+|------|------|
 | [azurerm_ai_foundry.ai_foundry](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/ai_foundry) | resource |
 | [azurerm_ai_foundry_project.ai_foundry_project](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/ai_foundry_project) | resource |
 | [azurerm_cognitive_account.cognitive_account](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account) | resource |
@@ -75,7 +75,7 @@ requires `severity_threshold` on every filter.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_ai_project_name_override"></a> [ai\_project\_name\_override](#input\_ai\_project\_name\_override) | value to override the project name | `string` | `null` | no |
 | <a name="input_application_insights_id"></a> [application\_insights\_id](#input\_application\_insights\_id) | ID of existing application insights | `string` | `null` | no |
 | <a name="input_cognitive_account_fqdns"></a> [cognitive\_account\_fqdns](#input\_cognitive\_account\_fqdns) | FQDNs the cognitive account may reach when cognitive\_account\_outbound\_network\_access\_restricted is true (its allowedFqdnList), e.g. a storage account's blob host for Speech batch transcription. null leaves the argument unset. | `list(string)` | `null` | no |
@@ -132,7 +132,7 @@ requires `severity_threshold` on every filter.
 ## Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_ai_foundry_identity"></a> [ai\_foundry\_identity](#output\_ai\_foundry\_identity) | n/a |
 | <a name="output_ai_storage_account_id"></a> [ai\_storage\_account\_id](#output\_ai\_storage\_account\_id) | n/a |
 | <a name="output_cognitive_account_endpoint"></a> [cognitive\_account\_endpoint](#output\_cognitive\_account\_endpoint) | n/a |
