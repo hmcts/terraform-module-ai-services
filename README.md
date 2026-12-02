@@ -12,28 +12,40 @@ module "ai" {
 
 ```
 
+## RAI policies
+
+Use `cognitive_account_rai_policies` (map keyed by policy name) with
+`create_cognitive_account = true`. Each policy takes `base_policy_name`,
+optional `mode`, and a non-empty `content_filters` list. Empty map creates no policies.
+
+Set `cognitive_deployments.<name>.rai_policy_name` to assign a custom or existing
+policy; creation alone does not assign it. See [example/main.tf](example/main.tf).
+[AzureRM 4.x](https://registry.terraform.io/providers/hashicorp/azurerm/4.76.0/docs/resources/cognitive_account_rai_policy)
+requires `severity_threshold` on every filter.
+
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| ---- | ------- |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.17.0, < 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 4.0 |
-| <a name="provider_azurerm.private_dns"></a> [azurerm.private\_dns](#provider\_azurerm.private\_dns) | ~> 4.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.17.0, < 5.0 |
+| <a name="provider_azurerm.private_dns"></a> [azurerm.private\_dns](#provider\_azurerm.private\_dns) | >= 4.17.0, < 5.0 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_ai_foundry.ai_foundry](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/ai_foundry) | resource |
 | [azurerm_ai_foundry_project.ai_foundry_project](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/ai_foundry_project) | resource |
 | [azurerm_cognitive_account.cognitive_account](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account) | resource |
 | [azurerm_cognitive_account.content_safety_account](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account) | resource |
+| [azurerm_cognitive_account_rai_policy.rai_policy](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account_rai_policy) | resource |
 | [azurerm_cognitive_deployment.cognitive_deployment](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_deployment) | resource |
 | [azurerm_machine_learning_compute_instance.compute_instance](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/machine_learning_compute_instance) | resource |
 | [azurerm_machine_learning_workspace.ml_workspace](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/machine_learning_workspace) | resource |
@@ -63,7 +75,7 @@ module "ai" {
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_ai_project_name_override"></a> [ai\_project\_name\_override](#input\_ai\_project\_name\_override) | value to override the project name | `string` | `null` | no |
 | <a name="input_application_insights_id"></a> [application\_insights\_id](#input\_application\_insights\_id) | ID of existing application insights | `string` | `null` | no |
 | <a name="input_cognitive_account_fqdns"></a> [cognitive\_account\_fqdns](#input\_cognitive\_account\_fqdns) | FQDNs the cognitive account may reach when cognitive\_account\_outbound\_network\_access\_restricted is true (its allowedFqdnList), e.g. a storage account's blob host for Speech batch transcription. null leaves the argument unset. | `list(string)` | `null` | no |
@@ -71,8 +83,9 @@ module "ai" {
 | <a name="input_cognitive_account_local_auth_enabled"></a> [cognitive\_account\_local\_auth\_enabled](#input\_cognitive\_account\_local\_auth\_enabled) | Whether API-key (local) authentication is enabled on the cognitive account. Set false to force Entra ID auth only. | `bool` | `true` | no |
 | <a name="input_cognitive_account_network_acls_default_action"></a> [cognitive\_account\_network\_acls\_default\_action](#input\_cognitive\_account\_network\_acls\_default\_action) | Default action for the cognitive account network ACLs (e.g. Deny). null omits the network\_acls block entirely. | `string` | `null` | no |
 | <a name="input_cognitive_account_outbound_network_access_restricted"></a> [cognitive\_account\_outbound\_network\_access\_restricted](#input\_cognitive\_account\_outbound\_network\_access\_restricted) | Whether the cognitive account's own outbound network access is restricted. Defaults to false (provider default). | `bool` | `false` | no |
+| <a name="input_cognitive_account_rai_policies"></a> [cognitive\_account\_rai\_policies](#input\_cognitive\_account\_rai\_policies) | Map of RAI policies keyed by policy name for the module-managed cognitive account. Requires create\_cognitive\_account = true; empty map creates no policies. | <pre>map(object({<br/>    base_policy_name = string<br/>    mode             = optional(string)<br/>    content_filters = list(object({<br/>      name               = string<br/>      filter_enabled     = bool<br/>      block_enabled      = bool<br/>      severity_threshold = string<br/>      source             = string<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_cognitive_account_sku"></a> [cognitive\_account\_sku](#input\_cognitive\_account\_sku) | SKU of cognitive account | `string` | `"F0"` | no |
-| <a name="input_cognitive_deployments"></a> [cognitive\_deployments](#input\_cognitive\_deployments) | Map of cognitive deployments keyed by deployment name. | <pre>map(object({<br/>    model_name             = optional(string)<br/>    model_version          = optional(string)<br/>    model_format           = optional(string)<br/>    sku_name               = optional(string)<br/>    sku_capacity           = optional(number)<br/>    version_upgrade_option = optional(string)<br/>  }))</pre> | `{}` | no |
+| <a name="input_cognitive_deployments"></a> [cognitive\_deployments](#input\_cognitive\_deployments) | Map of cognitive deployments keyed by deployment name. | <pre>map(object({<br/>    model_name             = optional(string)<br/>    model_version          = optional(string)<br/>    model_format           = optional(string)<br/>    sku_name               = optional(string)<br/>    sku_capacity           = optional(number)<br/>    version_upgrade_option = optional(string)<br/>    rai_policy_name        = optional(string)<br/>  }))</pre> | `{}` | no |
 | <a name="input_cognitive_private_dns_zone_ids"></a> [cognitive\_private\_dns\_zone\_ids](#input\_cognitive\_private\_dns\_zone\_ids) | Private DNS zone IDs for the cognitive account private endpoint. null resolves the central zones via the azurerm.private\_dns provider; empty list omits the dns zone group. | `list(string)` | `null` | no |
 | <a name="input_common_tags"></a> [common\_tags](#input\_common\_tags) | Common tag to be applied to resources | `map(string)` | n/a | yes |
 | <a name="input_component"></a> [component](#input\_component) | https://hmcts.github.io/glossary/#component | `string` | n/a | yes |
@@ -119,7 +132,7 @@ module "ai" {
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_ai_foundry_identity"></a> [ai\_foundry\_identity](#output\_ai\_foundry\_identity) | n/a |
 | <a name="output_ai_storage_account_id"></a> [ai\_storage\_account\_id](#output\_ai\_storage\_account\_id) | n/a |
 | <a name="output_cognitive_account_endpoint"></a> [cognitive\_account\_endpoint](#output\_cognitive\_account\_endpoint) | n/a |

@@ -223,8 +223,31 @@ variable "cognitive_deployments" {
     sku_name               = optional(string)
     sku_capacity           = optional(number)
     version_upgrade_option = optional(string)
+    rai_policy_name        = optional(string)
   }))
   default = {}
+}
+
+variable "cognitive_account_rai_policies" {
+  description = "Map of RAI policies keyed by policy name for the module-managed cognitive account. Requires create_cognitive_account = true; empty map creates no policies."
+  type = map(object({
+    base_policy_name = string
+    mode             = optional(string)
+    content_filters = list(object({
+      name               = string
+      filter_enabled     = bool
+      block_enabled      = bool
+      severity_threshold = string
+      source             = string
+    }))
+  }))
+  default  = {}
+  nullable = false
+
+  validation {
+    condition     = alltrue([for policy in var.cognitive_account_rai_policies : length(policy.content_filters) > 0])
+    error_message = "Each RAI policy must contain at least one content filter."
+  }
 }
 
 variable "foundry_private_dns_zone_ids" {
